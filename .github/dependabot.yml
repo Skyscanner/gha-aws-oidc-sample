@@ -1,0 +1,17 @@
+# Note: Dependabot security updates (driven by GitHub security advisories)
+# bypass the cooldown and other settings configured below.
+#
+# Reviewers and bots: no `registries:` block is needed here. Skyscanner supplies the
+# Artifactory and ECR credentials to Dependabot at the GitHub organisation level, so
+# private Python, Gradle, npm and Docker packages resolve without per-repo configuration.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    cooldown:
+      default-days: 30
+      exclude:
+        - "skyscanner/*"
+        - "Skyscanner/*"
